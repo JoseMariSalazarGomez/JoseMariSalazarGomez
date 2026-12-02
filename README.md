@@ -27,7 +27,7 @@
 
 <br>
 
-### Proyectos · Projects
+### Projects
 
 | | Project | Description |
 |:-:|---|---|
@@ -40,4 +40,4 @@
 
 <br>
 
-<div align="center"><sub>Abierto a oportunidades · Open to opportunities</sub></div>
+<div align="center"><sub>Open to opportunities</sub></div>
