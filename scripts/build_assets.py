@@ -8,6 +8,9 @@ Uso:
     npm i devicon                 # fuente de los logos (una sola vez)
     python scripts/build_assets.py
 
+Logo de la cabecera: si existe <out>/logo.png (por defecto assets/logo.png),
+se incrusta a la izquierda del nombre recortado en circulo.
+
 Opciones:
     --icons RUTA    carpeta devicon/icons (defecto: node_modules/devicon/icons)
     --out RUTA      carpeta de salida     (defecto: assets)
@@ -157,8 +160,9 @@ def themed_css(light, dark, force):
 
 
 # ------------------------------------------------------------------- cabecera
-def build_header(cfg, static):
-    W, H, X = 1000, 250, 56
+def build_header(cfg, static, logo=None):
+    W, H = 1000, 250
+    X = 256 if logo else 56          # el texto se desplaza si hay logo
     a, b = cfg["accent"]
     lines = cfg["typing"]
     n = len(lines)
@@ -174,6 +178,14 @@ def build_header(cfg, static):
             f'calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" '
             f'values="{path(1)};{path(-1)};{path(1)}"/>')
         waves += f'<path d="{path(1)}" fill="#fff" fill-opacity="{op}">{move}</path>'
+
+    logo_svg = ""
+    if logo:
+        uri = "data:image/png;base64," + base64.b64encode(logo.read_bytes()).decode()
+        logo_svg = (
+            '<clipPath id="lg"><circle cx="140" cy="112" r="70"/></clipPath>'
+            '<circle cx="140" cy="112" r="76" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>'
+            f'<image href="{uri}" x="70" y="42" width="140" height="140" clip-path="url(#lg)"/>')
 
     clips, texts = "", ""
     for i, t in enumerate(lines):
@@ -198,6 +210,7 @@ def build_header(cfg, static):
 <rect width="{W}" height="{H}" fill="url(#g)"/>
 {waves}
 </g>
+{logo_svg}
 <text class="n" x="{X}" y="100">{cfg["name"]}</text>
 {texts}
 </svg>
@@ -312,7 +325,8 @@ def main():
     (out / "icons").mkdir(parents=True, exist_ok=True)
     theme = args.theme if args.static else None
 
-    files = {"header.svg": build_header(CONFIG, args.static),
+    logo = out / "logo.png"
+    files = {"header.svg": build_header(CONFIG, args.static, logo if logo.exists() else None),
              "skills.svg": build_skills(CONFIG, icons, args.static, theme)}
     for btn in CONFIG["buttons"]:
         files[btn["file"]] = build_button(CONFIG, btn, icons, theme)
