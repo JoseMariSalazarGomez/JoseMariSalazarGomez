@@ -33,11 +33,11 @@ CONFIG = {
     ],
     # (titulo del grupo, [(etiqueta, carpeta de icono en devicon)])
     "skills": [
-        ("Desarrollo · Development", [
+        ("Development", [
             ("Java", "java"), ("Python", "python"), ("HTML5", "html5"),
             ("CSS3", "css3"), ("Git", "git"), ("GitHub", "github"),
         ]),
-        ("Sistemas · Systems", [
+        ("Systems", [
             ("Windows", "windows8"), ("Linux", "linux"), ("PowerShell", "powershell"),
             ("Bash", "bash"), ("Actions", "githubactions"), ("VS Code", "vscode"),
         ]),
